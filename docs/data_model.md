@@ -22,7 +22,7 @@ All data is in `data/smart_building_education_dataset.xlsx`. The app reads it wi
 | Level and format | `level`, `eqf_level`, `ects`, `workload_hours`, `duration_weeks`, `pace`, `delivery_mode`, `language`*, `teaching_period`*, `frequency` |
 | Access | `fee_category`, `tuition_fee_eur`, `open_to_external`, `target_audience`*, `prerequisites`, `credential` |
 | Content | `topics`*, `main_topic`, `n_topics` (computed), `smart_building_relevance`, `disciplines`*, `standards_and_frameworks`*, `software_tools`*, `teaching_methods`*, `hands_on`, `industry_involvement`, `learning_outcomes`, `description` |
-| Metadata | `status`, `last_checked`, `data_source_type`, `notes` |
+| Metadata | `status`, `last_checked`, `data_source_type`, `validation_status`, `notes` |
 | References | `main_reference`, `main_reference_url`, `syllabus_url` |
 
 \* multi-valued (dtype `multi`): several values separated by semicolons, e.g. `English; Norwegian`.
@@ -65,10 +65,17 @@ monitoring; indoor environment and occupants; Smart Readiness Indicator, policy 
 semantics and cybersecurity; smart districts and energy communities; operation, facility management and business
 models.
 
+## Information validation status
+
+`validation_status` (same feature as in the NSBI Smart Building Mapping app) says how far each entry has been
+checked: `Incomplete`, `Incorrect`, `Extracted by AI`, `Validated by AI`, `Validated by provider`,
+`Validated by external human validator`. It is required for every offer. Entries added by an AI assistant start as
+`Extracted by AI`. It is a categorical column, so it can be used as a filter, as bubble colour and in the charts.
+
 ## Adding data
 
-- **New offer:** add a row to `courses` with a unique `course_id` (country code + number, e.g. `NO-001`) and
-  `latitude`/`longitude`. Modules of a programme in the dataset get the programme's id in `parent_programme_id`.
+- **New offer:** add a row to `courses` with a unique `course_id` (country code + number, e.g. `NO-001`),
+  `latitude`/`longitude` and a `validation_status`. Modules of a programme in the dataset get the programme's id in `parent_programme_id`.
 - **New parameter:** add a column to `courses` and a row to `data_dictionary`; for a categorical or multi-valued
   parameter, add its values to `vocabulary`.
 - Write descriptions in your own words; no personal data (no names or e-mails of teachers).

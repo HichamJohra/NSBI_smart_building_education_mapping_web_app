@@ -52,7 +52,8 @@ GROUP_INTROS = {
     "Content": "What is taught and how: smart building topics (harmonised vocabulary), relevance for smart "
     "buildings, disciplines, standards and frameworks, software, teaching methods, hands-on work and "
     "industry involvement.",
-    "Metadata": "Status of the offer and how and when the entry was checked.",
+    "Metadata": "Status of the offer, how and when the entry was checked, and how far its information has been "
+    "validated.",
     "References": "Where the information comes from.",
 }
 
@@ -61,6 +62,8 @@ CAVEATS = """
   countries. A missing offer does not mean that nothing exists.
 * Offers change from year to year (content, fees, language, status). Each entry has a *Last checked* date;
   always confirm the details on the provider's web page before applying.
+* Each entry has an *Information validation status*. Most entries were extracted from public sources by an AI
+  assistant (*Extracted by AI*) and have not yet been confirmed by the provider or an external validator.
 * *Topics* and *Smart building relevance* are assessed from the public course descriptions with the harmonised
   vocabulary: a topic is listed when it is a learning objective or a dedicated part of the teaching.
 * Fees are given in euros for EU/EEA participants unless the notes say otherwise; converted amounts are indicative.
