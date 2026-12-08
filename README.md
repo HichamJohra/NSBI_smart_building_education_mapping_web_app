@@ -81,6 +81,6 @@ See `docs/data_model.md`.
 To add an offer, add a row to `courses`. To add a parameter, add a column to `courses` and a row to
 `data_dictionary`. Refresh the browser: the file is re-read automatically when it changes.
 
-Current content: 23 offers in Denmark (DTU, Aalborg University, University of Southern Denmark), Norway
-(SINTEF), Sweden (KTH, Mälardalen University) and Estonia (TalTech); see
+Current content: 33 offers in Denmark (DTU, Aalborg University, University of Southern Denmark), Norway
+(SINTEF, NemiTek, Nordland fagskole, NTNU), Sweden (KTH, Mälardalen University), Finland (Aalto University) and Estonia (TalTech); see
 `docs/data_model.md`.
