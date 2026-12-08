@@ -20,3 +20,6 @@ htmlcov/
 docs/
 tests/
 tools/
+
+# Local Claude working folder (private notes) - never upload
+Working_folder_gitignore/

@@ -29,3 +29,6 @@ desktop.ini
 
 # Local secrets
 .env
+
+# Local Claude working folder (notes, backups, private deployment notes) - never commit
+Working_folder_gitignore/

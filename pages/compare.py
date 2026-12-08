@@ -1,7 +1,7 @@
 """Compare offers: key facts side by side, content coverage matrix, numeric bars and location map.
 
 The selection is kept in the per-tab memory 'mem-cmp-ids' (app.py), which the Overview fills ('Add to
-comparison'). A link /compare?course_ids=NO-001,SE-004 opens the page with these offers.
+comparison'). A link /compare-education-offers?course_ids=NO-001,SE-004 opens the page with these offers.
 """
 
 from typing import Any
@@ -30,7 +30,14 @@ from components.data import (
 from components.figures import PALETTE, compare_bars, points_map
 from components.ui import APP_SHORT, GRAPH_CONFIG, MAX_COMPARE, PERSIST, card, control, ext_link
 
-dash.register_page(__name__, path="/compare", name="Compare", order=1, title=f"Compare · {APP_SHORT}")
+dash.register_page(
+    __name__,
+    path="/compare-education-offers",
+    redirect_from=["/compare"],  # old address
+    name="Compare education offers",
+    order=1,
+    title=f"Compare education offers · {APP_SHORT}",
+)
 
 MATRIX_DEFAULT = "topics"  # parameter pre-selected in the content coverage matrix
 BARS_DEFAULT = "ects"  # parameter pre-selected in the numeric bar chart
@@ -58,7 +65,7 @@ def layout(course_ids: str | None = None, **_):
                     html.H1("Compare offers"),
                     html.P(
                         f"Select 2 to {MAX_COMPARE} offers to compare them side by side, here or by ticking them in the "
-                        "table of the Overview page."
+                        "table of the Overview education offers page."
                     ),
                 ],
             ),

@@ -28,7 +28,13 @@ from components.data import (
 from components.figures import count_bars, map_figure
 from components.ui import APP_SHORT, MAX_COMPARE, PERSIST, card, control, ext_link, graph, kpi
 
-dash.register_page(__name__, path="/", name="Overview", order=0, title=f"Overview · {APP_SHORT}")
+dash.register_page(
+    __name__,
+    path="/overview-education-offers",
+    name="Overview education offers",
+    order=0,
+    title=f"Overview education offers · {APP_SHORT}",
+)
 
 BASEMAPS = [
     {"label": "Light (Carto Positron)", "value": "carto-positron"},
@@ -70,7 +76,7 @@ GRID_STYLE: Any = {"height": "560px", "width": "100%"}
 KPI_HELP = {
     "n": "Offers shown\nNumber of educational offers (programmes, courses, PhD courses, summer schools, MOOCs, "
     "trainings…) that match all active filters. The map, charts and table show these offers only. "
-    "Programmes = degree programmes and specialisations.",
+    "Programmes = full degree programmes and specialisations within a programme.",
     "inst": "Institutions\nNumber of different institutions offering the offers shown, and the number of cities "
     "where they are taught.",
     "countries": "Countries\nNumber of different countries among the offers shown, and their regions.",
@@ -727,7 +733,7 @@ def _comparison_status(memory):
         html.Span(
             [
                 f"Comparison: {n} of {MAX_COMPARE} offers{full}.",
-                dcc.Link("Open the comparison →", href="/compare", className="link-strong"),
+                dcc.Link("Open the comparison →", href="/compare-education-offers", className="link-strong"),
             ]
         )
         for _ in range(2)

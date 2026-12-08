@@ -22,6 +22,7 @@ REQUIRED = [
     "url",
     "topics",
     "main_reference",
+    "validation_status",
 ]
 DTYPES = {"text", "categorical", "multi", "numeric", "url", "date"}
 COMPUTED = {"n_topics"}  # added by components.data, not stored in the Excel file

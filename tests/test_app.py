@@ -10,7 +10,14 @@ import pytest
 
 from components.data import ID, explode, get_data
 
-PAGES = {"/": "Overview", "/compare": "Compare", "/about": "About"}
+PAGES = {
+    "/": "Overview education offers",  # alias of /overview-education-offers, hidden from the navigation bar
+    "/overview-education-offers": "Overview education offers",
+    "/compare-education-offers": "Compare education offers",
+    "/overview-guest-lecturers": "Overview guest lecturers",
+    "/about": "About",
+}
+REDIRECTS = {"/compare": "/compare-education-offers", "/guest-lecturers": "/overview-guest-lecturers"}
 
 
 @pytest.fixture(scope="module")
@@ -38,6 +45,22 @@ def test_layouts_build(dash_app: Any, ids: list[str]) -> None:
     assert about.layout() is not None
     assert compare.layout() is not None
     assert compare.layout(course_ids=",".join(ids[:2])) is not None
+
+
+def test_root_is_hidden_alias_of_overview(dash_app: Any) -> None:
+    import app
+    from pages import index
+
+    assert index.layout() is not None
+    assert str(app.navbar()).count("Overview education offers") == 1  # listed once, not twice
+
+
+def test_old_addresses_redirect(dash_app: Any) -> None:
+    client = dash_app.server.test_client()
+    for old, new in REDIRECTS.items():
+        response = client.get(old)
+        assert response.status_code in (301, 302, 308)
+        assert response.headers["Location"].endswith(new)
 
 
 def test_server_responds(dash_app: Any) -> None:

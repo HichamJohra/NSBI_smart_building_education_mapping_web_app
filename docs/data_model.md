@@ -22,7 +22,7 @@ All data is in `data/smart_building_education_dataset.xlsx`. The app reads it wi
 | Level and format | `level`, `eqf_level`, `ects`, `workload_hours`, `duration_weeks`, `pace`, `delivery_mode`, `language`*, `teaching_period`*, `frequency` |
 | Access | `fee_category`, `tuition_fee_eur`, `open_to_external`, `target_audience`*, `prerequisites`, `credential` |
 | Content | `topics`*, `main_topic`, `n_topics` (computed), `smart_building_relevance`, `disciplines`*, `standards_and_frameworks`*, `software_tools`*, `teaching_methods`*, `hands_on`, `industry_involvement`, `learning_outcomes`, `description` |
-| Metadata | `status`, `last_checked`, `data_source_type`, `notes` |
+| Metadata | `status`, `last_checked`, `data_source_type`, `validation_status`, `notes` |
 | References | `main_reference`, `main_reference_url`, `syllabus_url` |
 
 \* multi-valued (dtype `multi`): several values separated by semicolons, e.g. `English; Norwegian`.
@@ -65,10 +65,26 @@ monitoring; indoor environment and occupants; Smart Readiness Indicator, policy 
 semantics and cybersecurity; smart districts and energy communities; operation, facility management and business
 models.
 
+## Programme or specialisation?
+
+`offer_type` separates a **Full degree programme** (you apply to it directly; it leads to a degree) from a
+**Specialisation within a programme** (a specialisation, track, study line or profile chosen inside a degree
+programme after admission; it leads to that programme's degree). For a specialisation, `ects` is the size of the
+specialisation if stated (empty otherwise) and `notes` names the programme and its size. Both count as
+programmes in the KPIs.
+
+## Information validation status
+
+`validation_status` (same feature as in the NSBI Smart Building Mapping app) says how far each entry has been
+checked: `Incomplete`, `Incorrect`, `Extracted by AI`, `Validated by AI`, `Validated by provider`,
+`Validated by external human validator`. It is required for every offer. Entries added by an AI assistant start as
+`Extracted by AI`. It is a categorical column, so it can be used as a filter, as bubble colour and in the charts.
+
 ## Adding data
 
-- **New offer:** add a row to `courses` with a unique `course_id` (country code + number, e.g. `NO-001`) and
-  `latitude`/`longitude`. Modules of a programme in the dataset get the programme's id in `parent_programme_id`.
+- **New offer:** add a row to `courses` with a unique `course_id` (country code + number, e.g. `NO-001`; offers of
+  the same institution get consecutive numbers, a programme before its modules),
+  `latitude`/`longitude` and a `validation_status`. Modules of a programme in the dataset get the programme's id in `parent_programme_id`.
 - **New parameter:** add a column to `courses` and a row to `data_dictionary`; for a categorical or multi-valued
   parameter, add its values to `vocabulary`.
 - Write descriptions in your own words; no personal data (no names or e-mails of teachers).
@@ -76,18 +92,67 @@ models.
 
 ## Current content
 
-10 offers in Denmark, Norway and Estonia (checked 2026-11-09/10, from official web pages and course catalogues;
-DK-004 was removed and its ID is not reused):
+23 offers in Denmark, Norway, Sweden and Estonia (checked 2026-11-09/10 and 2026-12-07, from official web pages, course
+catalogues and, for the AAU programmes and modules, information from the AAU teachers). IDs are grouped by
+institution: DK-001 – DK-003 DTU, DK-004 – DK-015 AAU (each programme followed by its modules), DK-016 SDU:
 
 | ID | Offer | Institution |
 |---|---|---|
 | DK-001 | Energy management with embedded systems (46035), bachelor course | DTU, Lyngby |
-| DK-002 | MSc Sustainable Energy Systems – specialisation Energy-efficient Building Systems | DTU, Lyngby |
+| DK-002 | MSc Sustainable Energy Systems – specialisation Energy-efficient Building Systems (specialisation within a programme) | DTU, Lyngby |
 | DK-003 | High performance buildings (41463), master course (part of DK-002) | DTU, Lyngby |
-| DK-005 | Control and Analysis of Building Energy Systems (B-BED-K3-14), MSc Building Energy Design course | AAU, Aalborg |
-| DK-006 | Advanced Control for Building Applications (B-EVU-ACB-26), continuing education | AAU, Copenhagen |
-| DK-007 | IoT and Cloud based energy solutions (T610032101), status unknown (last description 2022) | SDU, Odense |
+| DK-004 | BSc Civil Engineering, specialisation Indoor Environmental and Energy Engineering (Byggeri og anlæg), in Danish | AAU, Aalborg |
+| DK-005 | MSc in Engineering Indoor Environmental and Energy Engineering | AAU, Aalborg |
+| DK-006 | Control and Analysis of Building Energy Systems (B-BED-K3-14), course of DK-005 | AAU, Aalborg |
+| DK-007 | Fault Detection and Diagnosis in Buildings (B-IE-K3-12), course of DK-005 | AAU, Aalborg |
+| DK-008 | Modelling and Design Optimisation by Sensitivity and Uncertainty Analysis (B-IE-K2-10A), course of DK-005 | AAU, Aalborg |
+| DK-009 | MSc in Technology Building Energy Design (last admission February 2027) | AAU, Aalborg |
+| DK-010 | Energy Producing and Energy Converting Systems (B-BED-K3-16), course of DK-009 | AAU, Aalborg |
+| DK-011 | BSc Sustainable Building Processes (Bæredygtige byggeprocesser), in Danish | AAU, Copenhagen |
+| DK-012 | MSc in Engineering Sustainable Building Processes, in Danish | AAU, Copenhagen |
+| DK-013 | Commissioning and Facility Management (B-BB-K2-2), course of DK-012 | AAU, Copenhagen |
+| DK-014 | Analysis and Optimisation of Sustainable Building Operations (B-BB-K2-1), 20 ECTS project module of DK-012 | AAU, Copenhagen |
+| DK-015 | Advanced Control for Building Applications (B-EVU-ACB-26), continuing education | AAU, Copenhagen |
+| DK-016 | IoT and Cloud based energy solutions (T610032101), status unknown (last description 2022) | SDU, Odense |
 | NO-001 | Systematic fault detection and optimisation of ventilation systems, half-day course (last held September 2025) | SINTEF Community, Oslo |
+| SE-001 | Smart buildings (AF2513), 7.5 ECTS master course | KTH, Stockholm |
+| SE-002 | Sustainable Buildings – Concept, Design, Construction and Operation (AF2507), 7.5 ECTS master course | KTH, Stockholm |
+| SE-003 | Smart Building and Smart Cities (BTA317), 7.5 ECTS master course, new in autumn 2026 | MDU, Västerås |
 | EE-001 | Building automation and HVAC (Hooneautomaatika ja tehnosüsteemid), 18 ECTS micro-credential, in Estonian | TalTech, Tallinn |
 | EE-002 | Buildings' electricity and automation technology (Hoonete elektri- ja automaatikatehnika), 24 ECTS micro-credential, in Estonian | TalTech, Tallinn |
-| EE-003 | MSc Hardware Development and Programming (IACM23), with a building automation study path, in Estonian | TalTech, Tallinn |
+| EE-003 | MSc Hardware Development and Programming (IACM23) – building automation study path (specialisation within a programme), in Estonian | TalTech, Tallinn |
+
+## Guest-lecture dataset (`data/guest_lectures_dataset.xlsx`)
+
+Separate workbook of the **Guest lecturers** page, read by `components/lectures_data.py`.
+
+| Sheet | One row per | Purpose |
+|---|---|---|
+| `README` | – | Instructions and privacy rules inside the workbook |
+| `lectures` | guest lecture | `lecture_id` (GL-001…), linked to its lecturer by `lecturer_id` |
+| `lecturers` | lecturer | `lecturer_id` (LEC-001…), name, position, institution, contact, location, consent |
+| `data_dictionary` | column of both sheets | `column, label, unit, group, dtype, description, hover, sheet` |
+| `vocabulary` | value | Harmonised values; the 14 topics are copied from the education dataset |
+
+| Group | Columns |
+|---|---|
+| Identity | `lecture_id`, `short_name`, `title`, `lecturer_id` |
+| Content | `abstract`, `topics`*, `main_topic`, `keywords`* (open list), `prerequisites` |
+| Format | `lecture_format`, `length_minutes`, `level`*, `audience`*, `language`* |
+| Availability | `delivery_mode`, `travel_area`, `fee`, `availability` |
+| References | `materials_url` |
+| Metadata | `status` (Available / Temporarily unavailable / Example), `last_updated`, `validation_status`, `notes` |
+| Lecturer | `lecturer_name`, `position`, `institution`, `institution_type`, `department`, `expertise` |
+| Contact | `email` (dtype `email`), `profile_url` |
+| Location | `city`, `country`, `region` (computed when empty), `latitude`, `longitude`, `location_precision` |
+| Publication | `consent_publication` (Yes/No), `consent_date` – not shown in the app |
+
+\* multi-valued (several values separated by semicolons).
+
+**Personal data.** The lecturers give their name, professional e-mail and public professional details themselves
+and agree to publication. Record `consent_publication = Yes` and the `consent_date`; lecturers without `Yes` are
+hidden with their lectures. When a lecturer withdraws consent, delete the row (and their lectures). No private
+addresses, private phone numbers or other personal details.
+
+**Current content:** three dummy lectures (GL-001 – GL-003, status *Example*, validation *Incorrect*) by one
+lecturer (LEC-001), to illustrate the page. Delete them when real lectures are added.

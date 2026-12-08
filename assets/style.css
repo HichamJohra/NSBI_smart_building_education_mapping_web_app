@@ -126,3 +126,13 @@ body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
 /* About page: centred NSBI logo at the end of the app presentation */
 .about-logo { text-align: center; margin: 18px 0 4px; }
 .about-logo img { height: 110px; width: auto; }
+
+/* Guest lecturers page: details of a selected lecture */
+.lecture-detail { padding: 6px 0 10px; border-bottom: 1px solid var(--border); }
+.lecture-detail:last-child { border-bottom: none; }
+.lecture-detail h4 { margin: 4px 0; }
+.lecture-detail p { margin: 4px 0; }
+
+/* About page: three sections (General, Education offers, Guest lecturers) */
+.about-section { margin-top: 26px; }
+.about-section-title { margin: 0 0 4px; padding-bottom: 4px; border-bottom: 2px solid var(--accent); color: var(--accent); scroll-margin-top: 80px; }

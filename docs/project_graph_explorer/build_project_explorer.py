@@ -36,7 +36,22 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DEFAULT_ROOT = HERE.parents[1]  # docs/project_graph_explorer -> project root
 TOOLING_PREFIXES = ("docs/", "tools/")  # documentation / maintenance tooling, not part of the app
-IGNORE_DIRS = {".git", ".venv", "venv", "env", ".idea", ".vscode", "__pycache__", ".pytest_cache"}
+# Folders never shown in the explorer: tooling caches, environments and the local working folder
+# (Working_folder_gitignore holds private notes and backups; it is git-ignored and must not appear in docs/).
+IGNORE_DIRS = {
+    ".git",
+    ".venv",
+    "venv",
+    "env",
+    ".idea",
+    ".vscode",
+    "__pycache__",
+    ".pytest_cache",
+    ".mypy_cache",
+    ".ruff_cache",
+    "htmlcov",
+    "Working_folder_gitignore",
+}
 TEXT_EXT = {".py", ".md", ".txt", ".css", ".js", ".html", ".toml", ".cfg", ".ini", ".yml", ".yaml", ".json", ""}
 CALLBACK_DECORATORS = {"callback", "dash.callback", "app.callback", "clientside_callback"}
 DEP_KINDS = {"Input": "input", "Output": "output", "State": "state"}
