@@ -30,7 +30,8 @@ ID = "course_id"
 MULTI_SEP = ";"
 FILTER_DTYPES = ("categorical", "multi")
 VOCAB_ALIASES = {"main_topic": "topics"}  # columns that share another column's vocabulary
-PROGRAMME_TYPES = {"Degree programme", "Specialisation"}  # offer types counted as programmes in the KPIs
+# Offer types counted as programmes in the KPIs
+PROGRAMME_TYPES = {"Full degree programme", "Specialisation within a programme"}
 ONLINE_MODES = {"Online", "Hybrid", "Blended"}  # delivery modes that can be followed (partly) online
 
 # Region filled in automatically from the country when the 'region' cell is empty

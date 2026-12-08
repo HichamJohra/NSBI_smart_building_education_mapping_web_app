@@ -6,18 +6,23 @@ discovered automatically from the `pages/` folder; shared logic lives in `compon
 ```
 app.py                  Dash app, navigation bar, page container, per-tab memory stores (entry point; server = app.server)
 pages/                  one module per page, each calls dash.register_page(...)
-  home.py               "/"          Overview: KPIs, dynamic filters, bubble map, breakdown charts, data table
-  compare.py            "/compare"   Compare 2–6 offers (query string ?course_ids=NO-001,SE-004 optional)
-  about.py              "/about"     The app, dataset variables, vocabulary, caveats, sources, contact
+  index.py              "/"          alias of /overview-education-offers (same layout), hidden from the navigation bar
+  home.py               "/overview-education-offers"  Overview education offers: KPIs, dynamic filters, map, charts, table
+  compare.py            "/compare-education-offers"   Compare 2–6 offers (?course_ids=NO-001,SE-004 optional; old /compare redirects)
+  guest_lecturers.py    "/overview-guest-lecturers"   Guest lectures by individual lecturers (own dataset; old /guest-lecturers redirects)
+  about.py              "/about"     Three sections (#general, #education-offers, #guest-lecturers): the app and
+                                     contact; offers dataset (variables, vocabulary, caveats, sources); guest lectures
 components/             shared, page-independent code
   data.py               Excel loading (cached, auto-reload on file change) + dictionary / vocabulary helpers
   figures.py            Plotly figure builders (bubble map, count bars, compare bars, points map)
+  lectures_data.py      Guest-lecture dataset: loading, join lectures + lecturers (consent), dictionary helpers
+  lectures_figures.py   Guest-lecture map and count bars (reuses the generic helpers of figures.py)
   ui.py                 app name, small layout helpers (card, control, kpi, graph, ext_link), shared settings
 assets/style.css        styling, auto-loaded by Dash
-assets/dashAgGridComponentFunctions.js   AG Grid cell renderer 'ExternalLink' for url columns
+assets/dashAgGridComponentFunctions.js   AG Grid cell renderers 'ExternalLink' (url) and 'EmailLink' (email)
 assets/favicon.ico      browser-tab icon (SINTEF), served automatically by Dash
 assets/logos/           SINTEF and IBPSA Nordic logos (navigation bar), NSBI logo (About page)
-data/                   the Excel dataset
+data/                   the Excel datasets (education offers; guest lectures)
 docs/                   documentation and the project graph explorer
 ```
 
@@ -125,3 +130,21 @@ when the tab is closed.
 - Missing = empty cell (NaN), never 0; multi-valued cells are separated by `;`.
 - Adding a page: create `pages/<name>.py` with `dash.register_page(__name__, path=..., name=..., order=...)`
   and a `layout()` function. It appears in the navigation bar automatically.
+
+## Overview guest lecturers page (pages/guest_lecturers.py)
+
+A separate page on a separate dataset (`data/guest_lectures_dataset.xlsx`), built like the Overview but
+independent of it: the other pages and `components/data.py` / `components/figures.py` are not changed.
+
+- **Data** – `components/lectures_data.py::get_lecture_data()` reads the workbook (cached, reloaded when the file
+  changes) and joins `lectures` with `lecturers` on `lecturer_id` (`join_published()`). Lecturers without
+  `consent_publication = Yes` are dropped with their lectures. The administrative columns (`lecturer_id`,
+  `consent_publication`, `consent_date`) are never sent to the browser. The module has its own dictionary and
+  vocabulary helpers (same names as in `components/data.py`) and an extra dtype `email`.
+- **Figures** – `components/lectures_figures.py` (map: one bubble per lecture at the lecturer's workplace; count
+  bars), reusing the dataset-independent helpers of `components/figures.py`.
+- **Page** – same pattern as the Overview with ids prefixed `gl-`: dynamic filter rows (`gl-catf-*`, `gl-numf-*`)
+  remembered per browser tab in `mem-gl-filters` (app.py), one `_filter()` callback writing the matching ids to
+  `#gl-ids`, KPIs, map, breakdown charts, AG Grid table with search and CSV export. Clicking a bubble or a table
+  row shows the lecture and the lecturer's contact (`lecture_details()`). The explanations (how to book a lecture,
+  how to be listed, privacy, variables) are on the About page, section `#guest-lecturers`, linked from the page head.

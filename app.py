@@ -26,7 +26,9 @@ LOGOS = [
 
 def navbar() -> html.Header:
     links = [
-        dcc.Link(page["name"], href=page["relative_path"], className="nav-link") for page in dash.page_registry.values()
+        dcc.Link(page["name"], href=page["relative_path"], className="nav-link")
+        for page in dash.page_registry.values()
+        if page.get("nav", True)  # pages registered with nav=False (the alias at '/') are not listed
     ]
     logos = [
         html.A(
@@ -52,11 +54,13 @@ def navbar() -> html.Header:
 #   mem-db-filters  the dynamic filter rows of the Overview (created by callbacks, so Dash persistence cannot
 #                   restore them)
 #   mem-cmp-ids     the offers selected for comparison (filled from the Overview, edited on the Compare page)
+#   mem-gl-filters  the dynamic filter rows of the Guest lecturers page
 # Simple dropdowns use Dash persistence (components.ui.PERSIST), which uses the same sessionStorage.
 app.layout = html.Div(
     [
         dcc.Store(id="mem-db-filters", storage_type="session"),
         dcc.Store(id="mem-cmp-ids", storage_type="session"),
+        dcc.Store(id="mem-gl-filters", storage_type="session"),
         navbar(),
         html.Main(dash.page_container, className="container"),
     ]

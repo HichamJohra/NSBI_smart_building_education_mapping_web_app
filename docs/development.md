@@ -42,6 +42,7 @@ uv run pre-commit run -a        # every check: whitespace, YAML/TOML, Ruff lint 
 | Test file | Checks |
 |---|---|
 | `tests/test_dataset.py` | The Excel dataset: unique `course_id`, required fields, coordinates, data dictionary, plausible numbers (EQF, ECTS, …), values in the vocabulary sheet, main topic among the topics, parent programmes, web links, dates, sources |
+| `tests/test_guest_lectures.py` | The guest-lecture dataset (ids and links between sheets, required fields, dictionary, vocabulary, e-mails, links, dates, consent; lecturers without consent hidden) and the Overview guest lecturers page (layout, filters, table without consent columns, KPIs, map, charts, lecture details) |
 | `tests/test_app.py` | The Dash app: pages registered and served, layouts, filters (incl. multi-valued), table, KPIs, map per offer and per place, breakdown charts, Compare page |
 
 Run the tests after every change of the dataset: they catch typos such as a duplicate `course_id`, a topic missing
