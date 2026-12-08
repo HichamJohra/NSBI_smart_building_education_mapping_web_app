@@ -92,32 +92,43 @@ checked: `Incomplete`, `Incorrect`, `Extracted by AI`, `Validated by AI`, `Valid
 
 ## Current content
 
-23 offers in Denmark, Norway, Sweden and Estonia (checked 2026-11-09/10 and 2026-12-07, from official web pages, course
+33 offers in Denmark, Norway, Sweden, Finland and Estonia (checked 2026-11-09/10 and 2026-12-07/08, from official web pages, course
 catalogues and, for the AAU programmes and modules, information from the AAU teachers). IDs are grouped by
-institution: DK-001 – DK-003 DTU, DK-004 – DK-015 AAU (each programme followed by its modules), DK-016 SDU:
+institution: DK-001 – DK-004 DTU, DK-005 – DK-016 AAU (each programme followed by its modules), DK-017 SDU; NO-001 – NO-002 SINTEF, NO-003 – NO-006 NemiTek, NO-007 Nordland fagskole,
+NO-008 – NO-009 NTNU:
 
 | ID | Offer | Institution |
 |---|---|---|
 | DK-001 | Energy management with embedded systems (46035), bachelor course | DTU, Lyngby |
 | DK-002 | MSc Sustainable Energy Systems – specialisation Energy-efficient Building Systems (specialisation within a programme) | DTU, Lyngby |
 | DK-003 | High performance buildings (41463), master course (part of DK-002) | DTU, Lyngby |
-| DK-004 | BSc Civil Engineering, specialisation Indoor Environmental and Energy Engineering (Byggeri og anlæg), in Danish | AAU, Aalborg |
-| DK-005 | MSc in Engineering Indoor Environmental and Energy Engineering | AAU, Aalborg |
-| DK-006 | Control and Analysis of Building Energy Systems (B-BED-K3-14), course of DK-005 | AAU, Aalborg |
-| DK-007 | Fault Detection and Diagnosis in Buildings (B-IE-K3-12), course of DK-005 | AAU, Aalborg |
-| DK-008 | Modelling and Design Optimisation by Sensitivity and Uncertainty Analysis (B-IE-K2-10A), course of DK-005 | AAU, Aalborg |
-| DK-009 | MSc in Technology Building Energy Design (last admission February 2027) | AAU, Aalborg |
-| DK-010 | Energy Producing and Energy Converting Systems (B-BED-K3-16), course of DK-009 | AAU, Aalborg |
-| DK-011 | BSc Sustainable Building Processes (Bæredygtige byggeprocesser), in Danish | AAU, Copenhagen |
-| DK-012 | MSc in Engineering Sustainable Building Processes, in Danish | AAU, Copenhagen |
-| DK-013 | Commissioning and Facility Management (B-BB-K2-2), course of DK-012 | AAU, Copenhagen |
-| DK-014 | Analysis and Optimisation of Sustainable Building Operations (B-BB-K2-1), 20 ECTS project module of DK-012 | AAU, Copenhagen |
-| DK-015 | Advanced Control for Building Applications (B-EVU-ACB-26), continuing education | AAU, Copenhagen |
-| DK-016 | IoT and Cloud based energy solutions (T610032101), status unknown (last description 2022) | SDU, Odense |
+| DK-004 | Smart Buildings in Operation, new 5 ECTS master course (special course spring 2027, DTU Course Base from autumn 2027) | DTU, Lyngby |
+| DK-005 | BSc Civil Engineering, specialisation Indoor Environmental and Energy Engineering (Byggeri og anlæg), in Danish | AAU, Aalborg |
+| DK-006 | MSc in Engineering Indoor Environmental and Energy Engineering | AAU, Aalborg |
+| DK-007 | Control and Analysis of Building Energy Systems (B-BED-K3-14), course of DK-006 | AAU, Aalborg |
+| DK-008 | Fault Detection and Diagnosis in Buildings (B-IE-K3-12), course of DK-006 | AAU, Aalborg |
+| DK-009 | Modelling and Design Optimisation by Sensitivity and Uncertainty Analysis (B-IE-K2-10A), course of DK-006 | AAU, Aalborg |
+| DK-010 | MSc in Technology Building Energy Design (last admission February 2027) | AAU, Aalborg |
+| DK-011 | Energy Producing and Energy Converting Systems (B-BED-K3-16), course of DK-010 | AAU, Aalborg |
+| DK-012 | BSc Sustainable Building Processes (Bæredygtige byggeprocesser), in Danish | AAU, Copenhagen |
+| DK-013 | MSc in Engineering Sustainable Building Processes, in Danish | AAU, Copenhagen |
+| DK-014 | Commissioning and Facility Management (B-BB-K2-2), course of DK-013 | AAU, Copenhagen |
+| DK-015 | Analysis and Optimisation of Sustainable Building Operations (B-BB-K2-1), 20 ECTS project module of DK-013 | AAU, Copenhagen |
+| DK-016 | Advanced Control for Building Applications (B-EVU-ACB-26), continuing education | AAU, Copenhagen |
+| DK-017 | IoT and Cloud based energy solutions (T610032101), status unknown (last description 2022) | SDU, Odense |
 | NO-001 | Systematic fault detection and optimisation of ventilation systems, half-day course (last held September 2025) | SINTEF Community, Oslo |
+| NO-002 | Veien til smarte bygg (The road to smart buildings), one-day seminar with NemiTek at the ZEB Laboratory (June 2025) | SINTEF Community, Trondheim |
+| NO-003 | From faults to insight: practical use of FDD with AI, recorded talk with SINTEF researchers | NemiTek (online) |
+| NO-004 | Solving physical faults in technical building systems (KNX), recorded half-day course | NemiTek (online) |
+| NO-005 | User control of technical building systems, recorded half-day course | NemiTek (online) |
+| NO-006 | Controlling indoor climate and energy use with sensor technology, recorded course | NemiTek (online) |
+| NO-007 | SRI: Smartklarindikatoren, 5-credit fagskole course, online, spring 2027 | Nordland fagskole (online) |
+| NO-008 | Smart and Sustainable Buildings (BYGA2352), 7.5 ECTS bachelor course | NTNU, Ålesund |
+| NO-009 | Introduction to machine learning and the semantic web for construction (VB6115), continuing education, last run 2022 | NTNU VIDERE (online) |
 | SE-001 | Smart buildings (AF2513), 7.5 ECTS master course | KTH, Stockholm |
 | SE-002 | Sustainable Buildings – Concept, Design, Construction and Operation (AF2507), 7.5 ECTS master course | KTH, Stockholm |
 | SE-003 | Smart Building and Smart Cities (BTA317), 7.5 ECTS master course, new in autumn 2026 | MDU, Västerås |
+| FI-001 | Design of Energy Efficient Buildings D (CIV-E3020), 5 ECTS master course, autumn | Aalto University, Espoo |
 | EE-001 | Building automation and HVAC (Hooneautomaatika ja tehnosüsteemid), 18 ECTS micro-credential, in Estonian | TalTech, Tallinn |
 | EE-002 | Buildings' electricity and automation technology (Hoonete elektri- ja automaatikatehnika), 24 ECTS micro-credential, in Estonian | TalTech, Tallinn |
 | EE-003 | MSc Hardware Development and Programming (IACM23) – building automation study path (specialisation within a programme), in Estonian | TalTech, Tallinn |
@@ -154,5 +165,13 @@ and agree to publication. Record `consent_publication = Yes` and the `consent_da
 hidden with their lectures. When a lecturer withdraws consent, delete the row (and their lectures). No private
 addresses, private phone numbers or other personal details.
 
-**Current content:** three dummy lectures (GL-001 – GL-003, status *Example*, validation *Incorrect*) by one
-lecturer (LEC-001), to illustrate the page. Delete them when real lectures are added.
+**Current content:** six lectures by two lecturers.
+
+| IDs | Lecturer | Lectures |
+|---|---|---|
+| GL-001 – GL-003 | LEC-001 (SINTEF) | Dummy examples (status *Example*, validation *Incorrect*) to illustrate the page; delete them when enough real lectures are listed |
+| GL-004 – GL-006 | LEC-002 (IVL Swedish Environmental Research Institute) | LCA at the building level; LCA for building materials and installations; whole LCA and LCC for buildings (validation *Incomplete*: length, level, format, delivery and language not yet given) |
+
+The topic list of the guest-lecture vocabulary has one value that is not among the 14 smart building topics of the
+education offers: *Life cycle assessment and costing (LCA/LCC)*. Only the lecture title, topics and status are
+required; unknown length, level or delivery are left empty (the entry is then marked *Incomplete*).

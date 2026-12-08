@@ -23,7 +23,8 @@ from components.lectures_data import (
 )
 
 SHEETS = ["README", "lectures", "lecturers", "data_dictionary", "vocabulary"]
-REQUIRED_LECTURE = [ID, PERSON_ID, "title", "topics", "length_minutes", "level", "delivery_mode", "status"]
+# length, level and delivery may be unknown for a new entry (validation status "Incomplete")
+REQUIRED_LECTURE = [ID, PERSON_ID, "title", "topics", "status"]
 REQUIRED_PERSON = [PERSON_ID, "lecturer_name", "institution", "email", "city", "country", "latitude", "longitude"]
 DTYPES = {"text", "categorical", "multi", "numeric", "url", "email", "date"}
 EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$")
