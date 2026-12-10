@@ -684,16 +684,17 @@ def lecture_details(ids: list[str]) -> html.Div | str:
     items: list[Component] = []
     for r in d.to_dict("records"):
         who: list[Component] = [html.B(r.get("lecturer_name") or "Unknown lecturer")]
-        role = ", ".join(str(r[k]) for k in ("position", "institution", "city", "country") if r.get(k))
+        role = ", ".join(r[k] for k in ("position", "institution", "city", "country") if isinstance(r.get(k), str))
         if role:
             who.append(html.Span(f" — {role}", className="muted"))
-        contact: list[Any] = []
-        if r.get("email"):
-            contact += ["E-mail: ", html.A(r["email"], href=f"mailto:{r['email']}", className="link-strong")]
-        if r.get("profile_url"):
-            contact += [" · ", ext_link("Profile page ↗", r["profile_url"], "link-strong")]
-        if r.get("materials_url"):
-            contact += [" · ", ext_link("Lecture page ↗", r["materials_url"], "link-strong")]
+        parts: list[Any] = []  # missing values are NaN (not str), so test the type
+        if isinstance(r.get("email"), str):
+            parts.append(["E-mail: ", html.A(r["email"], href=f"mailto:{r['email']}", className="link-strong")])
+        if isinstance(r.get("profile_url"), str):
+            parts.append([ext_link("Profile page ↗", r["profile_url"], "link-strong")])
+        if isinstance(r.get("materials_url"), str):
+            parts.append([ext_link("Lecture page ↗", r["materials_url"], "link-strong")])
+        contact: list[Any] = [x for i, p in enumerate(parts) for x in ([" · "] if i else []) + p]
         rows = [
             html.Tr([html.Th(label(c, with_unit=False)), html.Td(fmt(c, r.get(c)))])
             for c in DETAIL_COLS

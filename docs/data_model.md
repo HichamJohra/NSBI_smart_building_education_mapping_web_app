@@ -58,12 +58,12 @@ drop-down list from this sheet (a warning is shown for other values). Lists that
 network, partner institutions, standards and frameworks, software and tools) accept new values; keep the spelling
 consistent.
 
-The 14 topics: building automation and control (BACS/BMS); HVAC control and optimisation; IoT, sensors and networks;
+The 15 topics: building automation and control (BACS/BMS); HVAC control and optimisation; IoT, sensors and networks;
 data analytics and AI for buildings; digital twins and BIM; building energy modelling and simulation; energy
 flexibility and grid interaction; renewables, storage and e-mobility; fault detection, commissioning and
 monitoring; indoor environment and occupants; Smart Readiness Indicator, policy and regulation; interoperability,
 semantics and cybersecurity; smart districts and energy communities; operation, facility management and business
-models.
+models; life cycle assessment and costing (LCA/LCC, added December 2026).
 
 ## Programme or specialisation?
 
@@ -92,10 +92,10 @@ checked: `Incomplete`, `Incorrect`, `Extracted by AI`, `Validated by AI`, `Valid
 
 ## Current content
 
-33 offers in Denmark, Norway, Sweden, Finland and Estonia (checked 2026-11-09/10 and 2026-12-07/08, from official web pages, course
+44 offers in Denmark, Norway, Sweden, Finland and Estonia (checked 2026-11-09/10 and 2026-12-07/08, from official web pages, course
 catalogues and, for the AAU programmes and modules, information from the AAU teachers). IDs are grouped by
 institution: DK-001 – DK-004 DTU, DK-005 – DK-016 AAU (each programme followed by its modules), DK-017 SDU; NO-001 – NO-002 SINTEF, NO-003 – NO-006 NemiTek, NO-007 Nordland fagskole,
-NO-008 – NO-009 NTNU:
+NO-008 – NO-009 NTNU, NO-010 – NO-018 OsloMet, NO-019 – NO-020 HiØ:
 
 | ID | Offer | Institution |
 |---|---|---|
@@ -125,6 +125,17 @@ NO-008 – NO-009 NTNU:
 | NO-007 | SRI: Smartklarindikatoren, 5-credit fagskole course, online, spring 2027 | Nordland fagskole (online) |
 | NO-008 | Smart and Sustainable Buildings (BYGA2352), 7.5 ECTS bachelor course | NTNU, Ålesund |
 | NO-009 | Introduction to machine learning and the semantic web for construction (VB6115), continuing education, last run 2022 | NTNU VIDERE (online) |
+| NO-010 | MSc Civil Engineering – specialisation Building Technology (digital twins, predictive maintenance, AI, LCA) | OsloMet, Oslo |
+| NO-011 | Digital Twin-Driven AI for Sustainable Building Design (MABY4600), 10 ECTS master course | OsloMet, Oslo |
+| NO-012 | MSc Energy and Environment in Buildings | OsloMet, Oslo |
+| NO-013 | Automation in Building (MAEN4400), 10 ECTS, course of NO-012 | OsloMet, Oslo |
+| NO-014 | Building Energy and Environmental Assessment (MAEN4200), 10 ECTS master course | OsloMet, Oslo |
+| NO-015 | Advanced Topics in Building Services Engineering (PENG9530), 10 ECTS PhD course | OsloMet, Oslo |
+| NO-016 | BSc in Engineering Energy and Environment in Buildings, in Norwegian | OsloMet, Oslo |
+| NO-017 | Building Simulation (EMPE2500), 10 ECTS bachelor course of NO-016, in Norwegian | OsloMet, Oslo |
+| NO-018 | Electrical Engineering and Building Automation (EMFE2700), 10 ECTS bachelor course of NO-016, in Norwegian | OsloMet, Oslo |
+| NO-019 | Materials for Energy Efficient Buildings (IRMGR42718), 10 ECTS continuing-education course | HiØ, Fredrikstad |
+| NO-020 | Smart Sustainable Envelopes for an Energy Efficient Built Environment, summer school (June 2026, 2 ECTS workload) | HiØ, Fredrikstad |
 | SE-001 | Smart buildings (AF2513), 7.5 ECTS master course | KTH, Stockholm |
 | SE-002 | Sustainable Buildings – Concept, Design, Construction and Operation (AF2507), 7.5 ECTS master course | KTH, Stockholm |
 | SE-003 | Smart Building and Smart Cities (BTA317), 7.5 ECTS master course, new in autumn 2026 | MDU, Västerås |
@@ -143,7 +154,7 @@ Separate workbook of the **Guest lecturers** page, read by `components/lectures_
 | `lectures` | guest lecture | `lecture_id` (GL-001…), linked to its lecturer by `lecturer_id` |
 | `lecturers` | lecturer | `lecturer_id` (LEC-001…), name, position, institution, contact, location, consent |
 | `data_dictionary` | column of both sheets | `column, label, unit, group, dtype, description, hover, sheet` |
-| `vocabulary` | value | Harmonised values; the 14 topics are copied from the education dataset |
+| `vocabulary` | value | Harmonised values; the 15 topics are the same as in the education dataset |
 
 | Group | Columns |
 |---|---|
@@ -165,13 +176,14 @@ and agree to publication. Record `consent_publication = Yes` and the `consent_da
 hidden with their lectures. When a lecturer withdraws consent, delete the row (and their lectures). No private
 addresses, private phone numbers or other personal details.
 
-**Current content:** six lectures by two lecturers.
+**Current content:** eleven lectures by three lecturers.
 
 | IDs | Lecturer | Lectures |
 |---|---|---|
 | GL-001 – GL-003 | LEC-001 (SINTEF) | Dummy examples (status *Example*, validation *Incorrect*) to illustrate the page; delete them when enough real lectures are listed |
 | GL-004 – GL-006 | LEC-002 (IVL Swedish Environmental Research Institute) | LCA at the building level; LCA for building materials and installations; whole LCA and LCC for buildings (validation *Incomplete*: length, level, format, delivery and language not yet given) |
+| GL-007 – GL-011 | LEC-003 (OsloMet) | Digital twins; BIM, IoT and operational data integration; AI-driven energy and comfort optimisation; automated fault detection and diagnostics; predictive maintenance of HVAC systems (status *Temporarily unavailable* until September 2027; validation *Incomplete*; e-mail not yet given) |
 
-The topic list of the guest-lecture vocabulary has one value that is not among the 14 smart building topics of the
-education offers: *Life cycle assessment and costing (LCA/LCC)*. Only the lecture title, topics and status are
+Both datasets use the same 15 topics, including *Life cycle assessment and costing (LCA/LCC)*. Only the lecture
+title, topics and status are
 required; unknown length, level or delivery are left empty (the entry is then marked *Incomplete*).
