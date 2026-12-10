@@ -69,7 +69,7 @@ uv run python docs/project_graph_explorer/build_project_explorer.py
 - `data_dictionary` – label, unit, group, dtype and description of each column. Every column appears in the
   dropdowns that fit its dtype (`numeric`, `categorical`, `multi` = several values separated by `;`);
   `hover` = `Y` shows it in all map pop-ups
-- `vocabulary` – harmonised values of the categorical and multi-valued columns (e.g. the 14 smart building topics)
+- `vocabulary` – harmonised values of the categorical and multi-valued columns (e.g. the 15 topics)
 - `sources` – references
 
 `data/guest_lectures_dataset.xlsx` (Overview guest lecturers page, separate) contains `lectures` (one row per guest
@@ -81,6 +81,6 @@ See `docs/data_model.md`.
 To add an offer, add a row to `courses`. To add a parameter, add a column to `courses` and a row to
 `data_dictionary`. Refresh the browser: the file is re-read automatically when it changes.
 
-Current content: 33 offers in Denmark (DTU, Aalborg University, University of Southern Denmark), Norway
-(SINTEF, NemiTek, Nordland fagskole, NTNU), Sweden (KTH, Mälardalen University), Finland (Aalto University) and Estonia (TalTech); see
+Current content: 44 offers in Denmark (DTU, Aalborg University, University of Southern Denmark), Norway
+(SINTEF, NemiTek, Nordland fagskole, NTNU, OsloMet, HiØ), Sweden (KTH, Mälardalen University), Finland (Aalto University) and Estonia (TalTech); see
 `docs/data_model.md`.

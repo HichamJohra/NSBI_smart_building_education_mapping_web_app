@@ -25,7 +25,8 @@ from components.lectures_data import (
 SHEETS = ["README", "lectures", "lecturers", "data_dictionary", "vocabulary"]
 # length, level and delivery may be unknown for a new entry (validation status "Incomplete")
 REQUIRED_LECTURE = [ID, PERSON_ID, "title", "topics", "status"]
-REQUIRED_PERSON = [PERSON_ID, "lecturer_name", "institution", "email", "city", "country", "latitude", "longitude"]
+# e-mail may be missing until the lecturer gives it (the profile page is then the contact)
+REQUIRED_PERSON = [PERSON_ID, "lecturer_name", "institution", "city", "country", "latitude", "longitude"]
 DTYPES = {"text", "categorical", "multi", "numeric", "url", "email", "date"}
 EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$")
 
@@ -192,8 +193,12 @@ def test_map_and_charts(ids: list[str]) -> None:
 def test_details_show_contact(ids: list[str]) -> None:
     from pages import guest_lecturers as gl
 
-    details = str(gl.lecture_details(ids[:1]))
+    with_mail = get_lecture_data().lectures.dropna(subset=["email"])[ID].tolist()
+    details = str(gl.lecture_details(with_mail[:1]))
     assert "mailto:" in details
+    without_mail = get_lecture_data().lectures[lambda d: d["email"].isna()][ID].tolist()
+    if without_mail:
+        assert "No lecture selected" not in str(gl.lecture_details(without_mail[:1]))
     assert "No lecture selected" in str(gl.lecture_details([]))
 
 
